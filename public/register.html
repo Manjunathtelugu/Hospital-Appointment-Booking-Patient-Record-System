@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MedCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: white; border-top: 4px solid var(--primary);">
+    <div class="container" style="max-width: 500px; margin-top: 5vh; margin-bottom: 5vh;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1rem;">MedCare</a>
+            <h2 style="font-size: 1.5rem;">Create an account</h2>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Join our medical community today</p>
+        </div>
+
+        <form id="registerForm" class="card">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label>I am a</label>
+                <select id="role" class="form-control" required onchange="toggleExtraFields()">
+                    <option value="Patient">Patient</option>
+                    <option value="Doctor">Doctor</option>
+                </select>
+            </div>
+
+            <!-- Patient Specific Fields -->
+            <div id="patientFields">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" class="form-control" placeholder="25">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender" class="form-control">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Specific Fields -->
+            <div id="doctorFields" style="display: none;">
+                <div class="form-group">
+                    <label>Specialization</label>
+                    <input type="text" id="specialization" class="form-control" placeholder="e.g. Cardiologist">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" id="department" class="form-control" placeholder="e.g. Cardiology">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Login</a>
+            </p>
+        </form>
+    </div>
+    <script>
+        function toggleExtraFields() {
+            const role = document.getElementById('role').value;
+            const patientFields = document.getElementById('patientFields');
+            const doctorFields = document.getElementById('doctorFields');
+            
+            if (role === 'Patient') {
+                patientFields.style.display = 'block';
+                doctorFields.style.display = 'none';
+                document.getElementById('age').required = true;
+                document.getElementById('specialization').required = false;
+            } else {
+                patientFields.style.display = 'none';
+                doctorFields.style.display = 'block';
+                document.getElementById('age').required = false;
+                document.getElementById('specialization').required = true;
+            }
+        }
+        // Initialize
+        toggleExtraFields();
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

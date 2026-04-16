@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MedCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-grid">
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="margin-bottom: 2.5rem;">MedCare</a>
+            <nav>
+                <a href="#" class="sidebar-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="manage-doctors.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Doctors
+                </a>
+                <a href="manage-patients.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M19 8a4 4 0 0 1 0 7.75"/></svg>
+                    Patients
+                </a>
+                <a href="all-appointments.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Appointments
+                </a>
+                <a href="login.html" class="sidebar-link" style="margin-top: auto;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
+                <div>
+                    <h1 style="font-size: 1.875rem;">Control Center</h1>
+                    <p style="color: var(--text-muted);">System-wide overview and management.</p>
+                </div>
+                <button class="btn btn-primary" onclick="alert('System healthy')">System Status: OK</button>
+            </header>
+
+            <div class="stat-grid">
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Total Users</p>
+                    <h3 style="margin: 0.5rem 0;">1,280</h3>
+                    <p style="color: var(--primary); font-size: 0.75rem;">+48 this week</p>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Active Doctors</p>
+                    <h3 style="margin: 0.5rem 0;">42</h3>
+                    <p style="color: var(--accent); font-size: 0.75rem;">Across 8 depts</p>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Pending Apps</p>
+                    <h3 style="margin: 0.5rem 0;">15</h3>
+                    <p style="color: var(--warning); font-size: 0.75rem;">Review required</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <section class="card">
+                    <h2 style="font-size: 1.125rem; margin-bottom: 1rem;">Recent Registrations</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mark Wilson</td><td>Patient</td><td>Today</td></tr>
+                            <tr><td>Dr. Anna Rose</td><td>Doctor</td><td>Yesterday</td></tr>
+                            <tr><td>Kevin Hart</td><td>Patient</td><td>2 days ago</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="card">
+                    <h2 style="font-size: 1.125rem; margin-bottom: 1rem;">System Logs</h2>
+                    <div style="font-size: 0.875rem; color: var(--text-muted);">
+                        <p style="border-bottom: 1px solid var(--border); padding: 0.5rem 0;">[10:45 AM] New appointment booked by User #204</p>
+                        <p style="border-bottom: 1px solid var(--border); padding: 0.5rem 0;">[09:30 AM] Dr. Smith updated Medical Record #1055</p>
+                        <p style="border-bottom: 1px solid var(--border); padding: 0.5rem 0;">[08:15 AM] Daily backup completed successfully</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+    <script src="js/dashboard-admin.js"></script>
+</body>
+</html>

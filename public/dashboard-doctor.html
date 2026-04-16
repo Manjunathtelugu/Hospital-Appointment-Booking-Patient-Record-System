@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | MedCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-grid">
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="margin-bottom: 2.5rem;">MedCare</a>
+            <nav>
+                <a href="#" class="sidebar-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Appointments
+                </a>
+                <a href="records-manage.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Manage Records
+                </a>
+                <a href="login.html" class="sidebar-link" style="margin-top: auto;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
+                <div>
+                    <h1 style="font-size: 1.875rem;">Welcome, <span id="doctorName">Dr. Smith</span></h1>
+                    <p style="color: var(--text-muted);">You have 8 appointments scheduled for today.</p>
+                </div>
+                <div style="background: white; border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
+                    <span style="font-size: 0.875rem; font-weight: 500;">Active Session</span>
+                </div>
+            </header>
+
+            <div class="stat-grid">
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Today's Patients</p>
+                    <h3 style="margin: 0.5rem 0;">8</h3>
+                    <p style="color: var(--accent); font-size: 0.75rem;">3 remaining</p>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Average Visit</p>
+                    <h3 style="margin: 0.5rem 0;">18 mins</h3>
+                    <p style="color: var(--primary); font-size: 0.75rem;">Consistent with avg</p>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Patient Feedback</p>
+                    <h3 style="margin: 0.5rem 0;">4.9/5.0</h3>
+                    <p style="color: var(--accent); font-size: 0.75rem;">Highest in Dept.</p>
+                </div>
+            </div>
+
+            <section class="card">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Today's Appointment Schedule</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Age/Gender</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 500;">John Doe</td>
+                            <td>45 / Male</td>
+                            <td>10:30 AM</td>
+                            <td>Routine Checkup</td>
+                            <td><span class="badge badge-warning">Next</span></td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Consult</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 500;">Jane Smith</td>
+                            <td>32 / Female</td>
+                            <td>11:15 AM</td>
+                            <td>Hypertension Follow-up</td>
+                            <td><span class="badge" style="background: #e2e8f0;">Waiting</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">View History</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
